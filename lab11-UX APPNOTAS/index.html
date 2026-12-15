@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Notas - Mis tareas</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="contenedor">
+        <h1>Mis notas</h1>
+        <p class="introduccion">
+            Organiza tus ideas y actividades de manera sencilla.
+        </p>
+
+        <section class="panel" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario">Nueva nota</h2>
+
+            <form id="formulario-nota" novalidate>
+                <label for="texto-nota">Escribe tu nota</label>
+
+                <textarea
+                    id="texto-nota"
+                    maxlength="240"
+                    required
+                    rows="3"
+                    placeholder="Ejemplo: estudiar JavaScript"
+                ></textarea>
+
+                <button type="submit" class="boton boton-principal">
+                    Agregar nota
+                </button>
+            </form>
+
+            <p id="mensaje" class="mensaje"
+               role="status" aria-live="polite"></p>
+
+            <button id="deshacer"
+                    class="boton boton-secundario"
+                    type="button" hidden>
+                Deshacer eliminación
+            </button>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-lista">
+            <div class="encabezado-lista">
+                <h2 id="titulo-lista">Mis notas guardadas</h2>
+
+                <div>
+                    <label for="filtro">Mostrar:</label>
+                    <select id="filtro">
+                        <option value="todas">Todas</option>
+                        <option value="pendientes">Pendientes</option>
+                        <option value="completadas">Completadas</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="estado-vacio" class="estado-vacio"></p>
+            <ul id="lista-notas" class="lista-notas"></ul>
+        </section>
+    </main>
+</body>
+</html>
